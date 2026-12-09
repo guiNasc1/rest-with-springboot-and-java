@@ -3,6 +3,7 @@ package restjava.controllers;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import restjava.exception.UnsupportedMathOperationException;
 
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -18,12 +19,12 @@ public class MathController {
     @RequestMapping("/sum/{numberOne}/{numberTwo}")
     public Double sum(@PathVariable("numberOne") String numberOne,
                       @PathVariable("numberTwo") String numberTwo ) throws Exception {
-        if(!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new IllegalArgumentException();
+        if(!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Please set a numeric value");
         return convertToDouble(numberOne) + convertToDouble(numberTwo);
     }
 
     private Double convertToDouble(String numberOne) {
-        if(numberOne == null || numberOne.isEmpty()) return null;
+        if(numberOne == null || numberOne.isEmpty()) throw new UnsupportedMathOperationException("Please set a numeric value");
         return Double.parseDouble(numberOne);
     }
 
